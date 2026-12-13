@@ -15,7 +15,7 @@ Zero-bloat starter template for **[OneClick BaaS](https://oneclick-baas.com)** â
 1. Create a project at [oneclick-baas.com](https://oneclick-baas.com) and copy your `API_KEY` and `DATABASE_URL`.
 2. Clone and configure this starter:
    ```bash
-   git clone https://github.com
+   git clone https://github.com/SweetbayCreations/oneclick-baas-starter.git
    cd oneclick-baas-starter
    cp .env.example .env
    npm install
@@ -29,7 +29,7 @@ Zero-bloat starter template for **[OneClick BaaS](https://oneclick-baas.com)** â
 
 This repository includes `.cursorrules` and `CLAUDE.md` pre-configured to point your AI assistant to our live machine-readable spec:
 
-- **`https://oneclick-baas.com`**
+- **`https://oneclick-baas.com/llms.txt`**
 
 Ask your AI editor to build features (user registration, file uploads, cron endpoints, or transactional emails) and it will automatically follow the exact REST contract.
 
