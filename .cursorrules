@@ -4,7 +4,7 @@ This project uses **OneClick BaaS** (`https://oneclick-baas.com`) as its Europea
 
 ## Source of Truth
 Before writing backend integration code, always fetch or consult the live machine-readable API reference:
-- `https://oneclick-baas.com`
+- `https://oneclick-baas.com/llms.txt`
 
 ## Strict Integration Rules
 1. **Zero SDK bloat:** Use the native `fetch` wrapper in `src/oneclick.ts` instead of installing heavy third-party BaaS SDKs.
