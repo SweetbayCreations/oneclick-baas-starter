@@ -1,16 +1,24 @@
-import { OneClickClient } from "./oneclick.js";
+import { OneClick } from "@oneclick-baas/sdk";
 
 async function main() {
-  const oc = new OneClickClient();
+  const apiKey = process.env.ONECLICK_API_KEY;
+  if (!apiKey) {
+    throw new Error("Missing ONECLICK_API_KEY in .env");
+  }
+
+  const baas = new OneClick({
+    apiKey,
+    baseUrl: process.env.ONECLICK_API_URL || "https://oneclick-baas.com",
+  });
 
   console.log("1. Verifying project credentials and isolated PostgreSQL...");
-  const ping = await oc.ping();
+  const ping = await baas.project.ping();
   console.log("   Connected:", ping);
 
   const testRecipient = process.env.TEST_EMAIL_TO;
   if (testRecipient) {
     console.log(`2. Sending idempotent test email to ${testRecipient}...`);
-    const res = await oc.sendEmail({
+    const res = await baas.email.send({
       to: testRecipient,
       from_name: "OneClick Starter",
       subject: "OneClick BaaS Starter — Connection Verified",
