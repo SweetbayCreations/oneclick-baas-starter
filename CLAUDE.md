@@ -7,7 +7,7 @@ Before writing backend integration code, always fetch or consult the live machin
 - `https://oneclick-baas.com/llms.txt`
 
 ## Strict Integration Rules
-1. **Zero SDK bloat:** Use the native `fetch` wrapper in `src/oneclick.ts` instead of installing heavy third-party BaaS SDKs.
+1. **Official zero-dependency SDK:** Always use the official `@oneclick-baas/sdk` package (`import { OneClick } from "@oneclick-baas/sdk"`) instead of writing raw `fetch` calls or installing third-party BaaS SDKs.
 2. **Database (`DATABASE_URL`):** Connect directly via standard PostgreSQL drivers (`pg`, `postgres.js`, Drizzle, or Prisma) with `sslmode=require` (set `ssl: { rejectUnauthorized: false }` when connecting to the managed self-signed TLS certificate).
 3. **Email (`POST /v1/email/send`):**
    - Never send the `from` field in the JSON payload unless a custom SMTP server is configured on the project. Use `from_name` and `reply_to` instead.
