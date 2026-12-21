@@ -1,6 +1,14 @@
+import { loadEnvFile } from "node:process";
 import { OneClick } from "@oneclick-baas/sdk";
 
 async function main() {
+  try {
+    loadEnvFile();
+  } catch (error) {
+    // Allow keys supplied by the shell or CI when no .env file exists.
+    if (!(error instanceof Error && "code" in error && error.code === "ENOENT")) throw error;
+  }
+
   const apiKey = process.env.ONECLICK_API_KEY;
   if (!apiKey) {
     throw new Error("Missing ONECLICK_API_KEY in .env");
@@ -11,7 +19,7 @@ async function main() {
     baseUrl: process.env.ONECLICK_API_URL || "https://oneclick-baas.com",
   });
 
-  console.log("1. Verifying project credentials and isolated PostgreSQL...");
+  console.log("1. Verifying authenticated access to the project...");
   const ping = await baas.project.ping();
   console.log("   Connected:", ping);
 
