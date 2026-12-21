@@ -12,18 +12,20 @@ Zero-bloat starter template for **[OneClick BaaS](https://oneclick-baas.com)** â
 
 ## Quick Start (60 seconds)
 
-1. Create a project at [oneclick-baas.com](https://oneclick-baas.com) and copy your `API_KEY` and `DATABASE_URL`.
-2. Clone and configure this starter:
+1. Use Node.js **22 or later**. Create a project at [oneclick-baas.com](https://oneclick-baas.com) and copy its API key.
+2. Clone this starter and install its dependencies:
    ```bash
    git clone https://github.com/SweetbayCreations/oneclick-baas-starter.git
    cd oneclick-baas-starter
    cp .env.example .env
    npm install
    ```
-3. Verify your connection and database:
+3. Set `ONECLICK_API_KEY` in `.env`, then verify authenticated access to your project:
    ```bash
    npm run check
    ```
+
+The check loads `.env` automatically. Leave `TEST_EMAIL_TO` empty unless you explicitly want to send a test email. The health check does not require `DATABASE_URL`.
 
 ## AI Coding Agents (Cursor, Claude Code, Windsurf)
 
