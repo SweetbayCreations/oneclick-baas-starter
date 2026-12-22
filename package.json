@@ -5,8 +5,9 @@
   "type": "module",
   "description": "Zero-bloat TypeScript starter for OneClick BaaS (EU PostgreSQL 17, Auth, S3, Email & Cron)",
   "scripts": {
-    "check": "tsx src/demo.ts",
-    "typecheck": "tsc --noEmit"
+    "check": "node --import tsx src/demo.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/starter.test.mjs"
   },
   "dependencies": {
     "@oneclick-baas/sdk": "^0.2.0"
@@ -15,5 +16,8 @@
     "@types/node": "^22.0.0",
     "tsx": "^4.19.0",
     "typescript": "^5.7.0"
+  },
+  "engines": {
+    "node": ">=22"
   }
 }

@@ -10,30 +10,36 @@ Zero-bloat starter template for **[OneClick BaaS](https://oneclick-baas.com)** â
 
 > **Launch Offer:** Start a 7-day free trial and use code **`EARLY50`** for **50% off your first 3 months (â‚¬7.50/mo VAT included, up to 3 isolated projects)**.
 
-## Quick Start (60 seconds)
+## Quick Start
 
-1. Use Node.js **22 or later**. Create a project at [oneclick-baas.com](https://oneclick-baas.com) and copy its API key.
+1. Use Node.js **22 or later**. Create a project at [oneclick-baas.com](https://oneclick-baas.com) (a service account and project are required) and copy its API key.
 2. Clone this starter and install its dependencies:
    ```bash
    git clone https://github.com/SweetbayCreations/oneclick-baas-starter.git
    cd oneclick-baas-starter
    cp .env.example .env
-   npm install
+   npm ci
    ```
 3. Set `ONECLICK_API_KEY` in `.env`, then verify authenticated access to your project:
    ```bash
    npm run check
    ```
 
-The check loads `.env` automatically. Leave `TEST_EMAIL_TO` empty unless you explicitly want to send a test email. The health check does not require `DATABASE_URL`.
+Expected output: `Connected: { status: "authenticated", project_id: "..." }`.
 
-## AI Coding Agents (Cursor, Claude Code, Windsurf)
+The check loads `.env` automatically. Keep your project key on a trusted backend; never expose it in browser or mobile code, public environment variables or logs. Leave `TEST_EMAIL_TO` empty unless you explicitly want to send a test email. The health check does not require `DATABASE_URL`.
 
-This repository includes `.cursorrules` and `CLAUDE.md` pre-configured to point your AI assistant to our live machine-readable spec:
+## Local validation
+
+Run `npm run typecheck` and `npm test`. The tests use a local mock and synthetic credentials; they do not contact OneClick or send real email.
+
+## AI Coding Agents (Codex, Cursor, Claude Code)
+
+The canonical instructions are in [`AGENTS.md`](AGENTS.md), with entry points for Cursor and Claude Code. The live machine-readable API reference is:
 
 - **`https://oneclick-baas.com/llms.txt`**
 
-Ask your AI editor to build features (user registration, file uploads, cron endpoints, or transactional emails) and it will automatically follow the exact REST contract.
+Ask your AI editor to build features (user registration, file uploads, cron endpoints, or transactional emails) and review the generated backend code against that contract before running it.
 
 ## License
 
