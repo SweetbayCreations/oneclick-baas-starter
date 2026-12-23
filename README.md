@@ -8,7 +8,7 @@ Zero-bloat starter template for **[OneClick BaaS](https://oneclick-baas.com)** â
 - **HMAC-Signed HTTP Cron Jobs**
 - **Automated Daily AES-256 Backups**
 
-> **Launch Offer:** Start a 7-day free trial and use code **`EARLY50`** for **50% off your first 3 months (â‚¬7.50/mo VAT included, up to 3 isolated projects)**.
+See the [current plans and offers](https://oneclick-baas.com/#pricing).
 
 ## Quick Start
 
@@ -28,6 +28,10 @@ Zero-bloat starter template for **[OneClick BaaS](https://oneclick-baas.com)** â
 Expected output: `Connected: { status: "authenticated", project_id: "..." }`.
 
 The check loads `.env` automatically. Keep your project key on a trusted backend; never expose it in browser or mobile code, public environment variables or logs. Leave `TEST_EMAIL_TO` empty unless you explicitly want to send a test email. The health check does not require `DATABASE_URL`.
+
+Direct PostgreSQL access is optional and is not used by this starter. If you add
+it, configure your driver to verify the server's identity using a trusted CA and
+obtain the verified connection details before connecting.
 
 ## Local validation
 
